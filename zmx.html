@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Liệu Hóa Học: Liên Kết Hydrogen & Tương Tác van der Waals</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        teal: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & utilities */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+        
+        @keyframes floatMolecule {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatMolecule 4s infinite ease-in-out;
+        }
+
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Chemistry Sub/Sup refinement */
+        sub, sup {
+            font-size: 72%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.45em; }
+        sub { bottom: -0.22em; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Header & Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 shrink-0">
+                        <i data-lucide="atom" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Hóa Học THPT • Chương Liên Kết Hóa Học</span>
+                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Liên Kết Hydrogen & Tương Tác van der Waals</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex bg-slate-100 p-1 rounded-xl overflow-x-auto" aria-label="Tabs">
+                    <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-lg transition-all whitespace-nowrap bg-white text-indigo-600 shadow-sm">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                        <span>1. Lý Thuyết & Mô Phỏng</span>
+                    </button>
+                    <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+                        <i data-lucide="scale" class="w-4 h-4"></i>
+                        <span>2. So Sánh & Thực Tế</span>
+                    </button>
+                    <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>3. Luyện Tập & Trắc Nghiệm</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: LÝ THUYẾT TRỰC QUAN & MÔ PHỎNG                                 -->
+        <!-- ===================================================================== -->
+        <section id="tab1" class="tab-content space-y-10">
+            
+            <!-- Intro Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-teal-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tương tác giữa các phân tử
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Khám phá lực hút vô hình quyết định trạng thái vật chất!</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Bên cạnh các liên kết hóa học mạnh bên trong phân tử (ion, cộng hóa trị), giữa các phân tử còn tồn tại những lực hút yếu hơn như <strong>Liên kết Hydrogen</strong> và <strong>Tương tác van der Waals</strong>. Chúng quyết định nhiệt độ sôi, nhiệt độ nóng chảy và khả năng hòa tan của các chất xung quanh ta.
+                    </p>
+                </div>
+                <!-- Decorative Circles -->
+                <div class="absolute -right-10 -bottom-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute right-20 -top-12 w-40 h-40 rounded-full bg-teal-300/20 blur-xl pointer-events-none"></div>
+            </div>
+
+            <!-- PART 1: LIÊN KẾT HYDROGEN -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">I</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Liên Kết Hydrogen (Hydrogen Bond)</h3>
+                </div>
+
+                <!-- Concept & Conditions Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Theory Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-indigo-700 flex items-center gap-2 mb-2">
+                                <i data-lucide="book-open" class="w-5 h-5"></i> 1. Khái niệm & Bản chất
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <strong>Liên kết hydrogen</strong> là một loại liên kết yếu được hình thành giữa nguyên tử <strong>H</strong> (đã liên kết với một nguyên tử có độ âm điện lớn) với một nguyên tử khác (có độ âm điện lớn và còn cặp electron hóa trị riêng chưa tham gia liên kết).
+                            </p>
+                            <div class="mt-3 p-3 bg-indigo-50 rounded-xl border border-indigo-100 text-xs sm:text-sm text-indigo-900">
+                                <strong>Kí hiệu:</strong> Biểu diễn bằng dấu ba chấm (<span class="font-extrabold text-rose-600 tracking-widest">•••</span>) từ nguyên tử H (<span class="font-semibold text-blue-600">δ<sup>+</sup></span>) hướng tới nguyên tử âm điện (<span class="font-semibold text-rose-600">δ<sup>−</sup></span>).
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-teal-700 flex items-center gap-2 mb-3">
+                                <i data-lucide="key" class="w-5 h-5"></i> 2. Hai điều kiện cần & đủ (Quy tắc "F - O - N")
+                            </h4>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <div>
+                                        <strong>Nguyên tử H linh động (mang điện tích dương δ<sup>+</sup>):</strong> Nguyên tử H phải liên kết cộng hóa trị trực tiếp với nguyên tử có độ âm điện rất lớn như <strong>F, O, N</strong>.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <div>
+                                        <strong>Nguyên tử nhận liên kết (mang điện tích âm δ<sup>−</sup>):</strong> Nguyên tử <strong>F, O, hoặc N</strong> ở phân tử khác phải có bán kính nhỏ và còn <strong>cặp electron hóa trị riêng</strong> chưa liên kết.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Common Examples Pill Box -->
+                        <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 mb-3">Các kiểu biểu diễn phổ biến</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-mono">
+                                <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+                                    <span class="text-slate-400 text-xs block font-sans">Nước - Nước:</span>
+                                    H−O−H<sup>δ+</sup> <span class="text-rose-400 font-bold">•••</span> <sup>δ−</sup>O(H)<sub>2</sub>
+                                </div>
+                                <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+                                    <span class="text-slate-400 text-xs block font-sans">Hydrogen fluoride:</span>
+                                    H−F<sup>δ−</sup> <span class="text-rose-400 font-bold">•••</span> <sup>δ+</sup>H−F
+                                </div>
+                                <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+                                    <span class="text-slate-400 text-xs block font-sans">Ammonia:</span>
+                                    H<sub>2</sub>N−H<sup>δ+</sup> <span class="text-rose-400 font-bold">•••</span> <sup>δ−</sup>NH<sub>3</sub>
+                                </div>
+                                <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700">
+                                    <span class="text-slate-400 text-xs block font-sans">Alcohol (R−OH) & Nước:</span>
+                                    R−O−H<sup>δ+</sup> <span class="text-rose-400 font-bold">•••</span> <sup>δ−</sup>OH<sub>2</sub>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Hydrogen Bond Lab Simulator -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md">Phòng Thí Nghiệm Ảo</span>
+                                    <h4 class="text-lg font-bold text-slate-900 mt-1">Kiểm Tra Hình Thành Liên Kết Hydrogen</h4>
+                                </div>
+                                <span class="text-xs text-slate-500">Chọn cặp phân tử bên dưới để quan sát</span>
+                            </div>
+
+                            <!-- Molecule Pair Selector Buttons -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-5" id="hbond-selector">
+                                <button onclick="selectHBondPair('H2O_H2O')" data-pair="H2O_H2O" class="hbond-pair-btn active px-3 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    H<sub>2</sub>O + H<sub>2</sub>O
+                                </button>
+                                <button onclick="selectHBondPair('HF_HF')" data-pair="HF_HF" class="hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    HF + HF
+                                </button>
+                                <button onclick="selectHBondPair('NH3_H2O')" data-pair="NH3_H2O" class="hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    NH<sub>3</sub> + H<sub>2</sub>O
+                                </button>
+                                <button onclick="selectHBondPair('ROH_H2O')" data-pair="ROH_H2O" class="hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    C<sub>2</sub>H<sub>5</sub>OH + H<sub>2</sub>O
+                                </button>
+                                <button onclick="selectHBondPair('CH4_H2O')" data-pair="CH4_H2O" class="hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    CH<sub>4</sub> + H<sub>2</sub>O
+                                </button>
+                                <button onclick="selectHBondPair('HCl_H2O')" data-pair="HCl_H2O" class="hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center">
+                                    HCl + H<sub>2</sub>O
+                                </button>
+                            </div>
+
+                            <!-- SVG Visualization Viewport -->
+                            <div class="relative bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden h-64 sm:h-72 flex items-center justify-center">
+                                <svg id="hbond-svg" viewBox="0 0 600 260" class="w-full h-full max-w-full">
+                                    <!-- Dynamic SVG content rendered by JS -->
+                                </svg>
+                                <!-- Legend overlay -->
+                                <div class="absolute bottom-3 left-3 flex flex-wrap gap-3 text-[11px] bg-slate-950/70 backdrop-blur-sm px-3 py-1.5 rounded-lg text-slate-300 border border-slate-800">
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> O / F / N (δ<sup>−</sup>)</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> H (δ<sup>+</sup>)</span>
+                                    <span class="flex items-center gap-1"><span class="text-amber-400 font-bold tracking-widest">•••</span> Liên kết Hydrogen</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Result & Explanation Box -->
+                        <div id="hbond-explanation" class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 transition-all">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boiling Point Anomaly Chart (SVG Interactive) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Ảnh Hưởng Tính Chất Vật Lí</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Sự Bất Thường Nhiệt Độ Sôi Của H<sub>2</sub>O, HF, NH<sub>3</sub></h4>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Thông thường, khối lượng phân tử (M) tăng thì nhiệt độ sôi tăng. Tuy nhiên, <strong>H<sub>2</sub>O, HF, NH<sub>3</sub></strong> có nhiệt độ sôi cao đột biến do tạo được <strong>liên kết hydrogen</strong> giữa các phân tử!
+                            </p>
+                        </div>
+                        <!-- Group Switcher -->
+                        <div class="flex bg-slate-100 p-1 rounded-xl shrink-0 self-start">
+                            <button onclick="renderBoilingChart('VIA')" id="chart-btn-VIA" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all">
+                                Nhóm VIA (H<sub>2</sub>O → H<sub>2</sub>Te)
+                            </button>
+                            <button onclick="renderBoilingChart('VIIA')" id="chart-btn-VIIA" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                Nhóm VIIA (HF → HI)
+                            </button>
+                            <button onclick="renderBoilingChart('VA')" id="chart-btn-VA" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                Nhóm VA (NH<sub>3</sub> → SbH<sub>3</sub>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-8 bg-slate-50 rounded-xl p-3 sm:p-4 border border-slate-200">
+                            <svg id="boiling-chart-svg" viewBox="0 0 640 300" class="w-full h-auto"></svg>
+                        </div>
+                        <div class="lg:col-span-4 space-y-3" id="boiling-chart-notes">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: TƯƠNG TÁC VAN DER WAALS -->
+            <div class="space-y-6 pt-4">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+                    <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 font-bold flex items-center justify-center">II</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Tương Tác van der Waals</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Theory Explanation -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-teal-700 flex items-center gap-2 mb-2">
+                                <i data-lucide="magnet" class="w-5 h-5"></i> 1. Khái niệm & Cơ chế hình thành
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                <strong>Tương tác van der Waals</strong> là lực tương tác tĩnh điện <strong>lưỡng cực – lưỡng cực</strong> rất yếu xuất hiện giữa <em>mọi loại phân tử</em> (kể cả phân tử không phân cực như O<sub>2</sub>, Cl<sub>2</sub>, CH<sub>4</sub> hay nguyên tử khí hiếm).
+                            </p>
+                            <div class="space-y-2 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-teal-600 font-bold">•</span>
+                                    <span><strong>Lưỡng cực tạm thời:</strong> Do các electron luôn chuyển động hỗn loạn không ngừng, tại một thời điểm mật độ electron lệch về một phía tạo ra lưỡng cực tức thời.</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="text-teal-600 font-bold">•</span>
+                                    <span><strong>Lưỡng cực cảm ứng:</strong> Lưỡng cực tạm thời làm biến dạng đám mây electron của phân tử bên cạnh, tạo lực hút tĩnh điện yếu giữa chúng.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-indigo-700 flex items-center gap-2 mb-2">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i> 2. Yếu tố ảnh hưởng
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Tương tác van der Waals tăng khi <strong>số lượng electron</strong> trong phân tử tăng (kích thước phân tử lớn hơn, đám mây electron dễ bị phân cực hơn) và <strong>khối lượng phân tử (M)</strong> tăng.
+                            </p>
+                            <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+                                <strong>Hệ quả:</strong> Nhiệt độ nóng chảy và nhiệt độ sôi của các đơn chất halogen (F<sub>2</sub> → I<sub>2</sub>) hay khí hiếm (He → Rn) tăng dần.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Slider Simulation: Halogen / Noble Gas -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md">Mô Phỏng Tương Tác</span>
+                                    <h4 class="text-lg font-bold text-slate-900 mt-1">Ảnh Hưởng Của Kích Thước & Số Electron</h4>
+                                </div>
+                                <div class="flex bg-slate-100 p-1 rounded-lg text-xs font-semibold">
+                                    <button onclick="setVdwSeries('halogen')" id="vdw-btn-halogen" class="px-2.5 py-1 rounded-md bg-white text-teal-700 shadow-sm">Dãy Halogen (VIIA)</button>
+                                    <button onclick="setVdwSeries('noble')" id="vdw-btn-noble" class="px-2.5 py-1 rounded-md text-slate-600">Khí Hiếm (VIIIA)</button>
+                                </div>
+                            </div>
+
+                            <!-- Slider Control -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+                                <div class="flex justify-between text-xs font-bold text-slate-500 mb-2" id="vdw-labels">
+                                    <!-- Filled by JS -->
+                                </div>
+                                <input type="range" id="vdw-slider" min="0" max="3" value="0" step="1" oninput="updateVdwSimulation(this.value)" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+                                    <span>Kích thước nhỏ • Ít electron</span>
+                                    <span>Kích thước lớn • Nhiều electron</span>
+                                </div>
+                            </div>
+
+                            <!-- Visual Molecular Simulation Box -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-7 bg-slate-900 rounded-2xl p-4 h-56 relative overflow-hidden flex items-center justify-center border border-slate-800">
+                                    <svg id="vdw-svg" viewBox="0 0 360 220" class="w-full h-full">
+                                        <!-- Dynamic SVG particles -->
+                                    </svg>
+                                    <span id="vdw-state-badge" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                                        Trạng thái: Khí
+                                    </span>
+                                </div>
+
+                                <!-- Stats Panel -->
+                                <div class="sm:col-span-5 space-y-2.5" id="vdw-stats">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-teal-600 shrink-0"></i>
+                            <span>Kéo thanh trượt để quan sát đám mây electron phình to, khoảng cách giữa các phân tử thu hẹp lại và chất chuyển từ thể Khí → Lỏng → Rắn!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SO SÁNH & ỨNG DỤNG THỰC TẾ                                     -->
+        <!-- ===================================================================== -->
+        <section id="tab2" class="tab-content hidden space-y-10">
+            
+            <!-- Comparison Table Section -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-indigo-50/50">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Hệ Thống Hóa Kiến Thức</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Bảng So Sánh Các Loại Liên Kết & Tương Tác</h2>
+                    <p class="text-sm text-slate-600 mt-1">Phân biệt rõ ranh giới giữa liên kết nội phân tử (cộng hóa trị) và tương tác giữa các phân tử.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4 font-bold w-1/5">Tiêu chí so sánh</th>
+                                <th class="p-4 font-bold w-1/4 text-indigo-700 bg-indigo-50/50">Liên kết Cộng hóa trị</th>
+                                <th class="p-4 font-bold w-1/4 text-rose-700 bg-rose-50/50">Liên kết Hydrogen</th>
+                                <th class="p-4 font-bold w-1/4 text-teal-700 bg-teal-50/50">Tương tác van der Waals</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/50">Phạm vi tồn tại</td>
+                                <td class="p-4"><strong>Nội phân tử</strong> (giữa các nguyên tử trong cùng một phân tử).</td>
+                                <td class="p-4"><strong>Liên phân tử</strong> (hoặc nội phân tử ở hợp chất hữu cơ lớn).</td>
+                                <td class="p-4"><strong>Liên phân tử</strong> (giữa tất cả các phân tử/nguyên tử).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/50">Bản chất hình thành</td>
+                                <td class="p-4">Dùng chung một hay nhiều cặp electron hóa trị giữa 2 nguyên tử.</td>
+                                <td class="p-4">Lực hút tĩnh điện đặc biệt giữa H (δ<sup>+</sup>) và nguyên tử âm điện F, O, N (δ<sup>−</sup>) còn cặp e riêng.</td>
+                                <td class="p-4">Lực hút tĩnh điện lưỡng cực – lưỡng cực (cố định, tạm thời, cảm ứng).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/50">Năng lượng liên kết (Độ bền)</td>
+                                <td class="p-4">
+                                    <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs">Rất bền: 150 – 1000 kJ/mol</span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="inline-block px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">Trung bình/Yếu: 10 – 40 kJ/mol</span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="inline-block px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-bold text-xs">Rất yếu: 0,4 – 4 kJ/mol</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/50">Điều kiện xuất hiện</td>
+                                <td class="p-4">Thường xảy ra giữa các nguyên tử phi kim có độ âm điện bằng hoặc gần bằng nhau.</td>
+                                <td class="p-4">Phải có H gắn với <strong>F, O, N</strong> và nguyên tử <strong>F, O, N</strong> còn cặp e riêng.</td>
+                                <td class="p-4">Có mặt ở <strong>mọi chất</strong> có cấu tạo phân tử hoặc nguyên tử khí hiếm.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/50">Ví dụ tiêu biểu</td>
+                                <td class="p-4 font-mono text-xs">H−H, O=O, N≡N, H−Cl</td>
+                                <td class="p-4 font-mono text-xs">H<sub>2</sub>O•••H<sub>2</sub>O, HF•••HF, C<sub>2</sub>H<sub>5</sub>OH•••H<sub>2</sub>O</td>
+                                <td class="p-4 font-mono text-xs">He•••He, Cl<sub>2</sub>•••Cl<sub>2</sub>, CH<sub>4</sub>•••CH<sub>4</sub></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Energy Scale Bar -->
+                <div class="p-5 bg-slate-900 text-white">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Thang so sánh độ bền tương đối:</p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs font-bold">
+                        <div class="flex-1 bg-teal-600/30 border border-teal-500 rounded-xl p-3 text-center">
+                            <span class="text-teal-300 block">1. Tương tác van der Waals</span>
+                            <span class="text-white text-sm">~ 1 - 4 kJ/mol (Yếu nhất)</span>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-500 self-center rotate-90 sm:rotate-0"></i>
+                        <div class="flex-1 bg-rose-600/30 border border-rose-500 rounded-xl p-3 text-center">
+                            <span class="text-rose-300 block">2. Liên kết Hydrogen</span>
+                            <span class="text-white text-sm">~ 10 - 40 kJ/mol (Mạnh gấp ~10 lần vdW)</span>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-slate-500 self-center rotate-90 sm:rotate-0"></i>
+                        <div class="flex-1 bg-indigo-600/30 border border-indigo-500 rounded-xl p-3 text-center">
+                            <span class="text-indigo-300 block">3. Liên kết Cộng hóa trị / Ion</span>
+                            <span class="text-white text-sm">~ 150 - 1000 kJ/mol (Mạnh nhất)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Applications Flashcards -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Hóa Học Quanh Ta</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Khám Phá Hiện Tượng Thực Tế (Bấm vào thẻ để lật)</h3>
+                    </div>
+                    <span class="text-xs text-slate-500 flex items-center gap-1">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-indigo-600"></i> Chạm/click từng thẻ để xem lời giải thích khoa học
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1: Ice floating -->
+                    <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-72 cursor-pointer group">
+                        <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <!-- Front -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-sky-500 to-blue-700 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Hiện tượng 1 • Liên kết Hydrogen</span>
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="snowflake" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl sm:text-2xl font-extrabold mb-2">Tại sao nước đá nhẹ hơn nước lỏng và nổi trên mặt nước?</h4>
+                                    <p class="text-sky-100 text-sm">Điều này giúp sinh vật dưới đáy hồ sống sót qua mùa đông băng giá!</p>
+                                </div>
+                                <div class="text-xs font-semibold flex items-center gap-1.5 text-sky-200">
+                                    <i data-lucide="rotate-cw" class="w-4 h-4"></i> Bấm để lật xem giải thích
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-sky-500 rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                                <div>
+                                    <h5 class="font-bold text-sky-700 text-base mb-2 flex items-center gap-2">
+                                        <i data-lucide="lightbulb" class="w-5 h-5"></i> Cấu trúc tinh thể rỗng của nước đá
+                                    </h5>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Ở trạng thái rắn (nước đá), mỗi phân tử H<sub>2</sub>O tạo <strong>4 liên kết hydrogen</strong> bền vững với 4 phân tử H<sub>2</sub>O xung quanh theo cấu trúc tứ diện đều.
+                                    </p>
+                                    <p class="text-sm text-slate-700 leading-relaxed mt-2">
+                                        Cấu trúc này tạo ra nhiều <strong>khoảng trống rỗng</strong>, làm thể tích nước đá tăng lên (~9%) so với nước lỏng. Vì <em>D = m/V</em>, thể tích tăng nên khối lượng riêng của nước đá (0,92 g/cm<sup>3</sup>) nhỏ hơn nước lỏng (1,00 g/cm<sup>3</sup>) → nước đá nổi!
+                                    </p>
+                                </div>
+                                <div class="text-xs font-semibold text-sky-600 text-right">Bấm lần nữa để quay lại</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Gecko -->
+                    <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-72 cursor-pointer group">
+                        <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <!-- Front -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-emerald-500 to-teal-700 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Hiện tượng 2 • Tương tác van der Waals</span>
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="footprints" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl sm:text-2xl font-extrabold mb-2">Tại sao thằn lằn/tắc kè có thể bò ngược trên trần kính trơn nhẵn?</h4>
+                                    <p class="text-emerald-100 text-sm">Bàn chân của chúng không hề tiết ra chất keo dính hay có giác hút!</p>
+                                </div>
+                                <div class="text-xs font-semibold flex items-center gap-1.5 text-emerald-200">
+                                    <i data-lucide="rotate-cw" class="w-4 h-4"></i> Bấm để lật xem giải thích
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-teal-500 rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                                <div>
+                                    <h5 class="font-bold text-teal-700 text-base mb-2 flex items-center gap-2">
+                                        <i data-lucide="lightbulb" class="w-5 h-5"></i> Sức mạnh cộng hưởng của hàng tỉ sợi lông nano
+                                    </h5>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Dưới bàn chân tắc kè có hàng triệu sợi lông siêu nhỏ (setae), mỗi sợi lại phân nhánh thành hàng trăm đầu mút kích thước nanomet (spatulae).
+                                    </p>
+                                    <p class="text-sm text-slate-700 leading-relaxed mt-2">
+                                        Khi tiếp xúc bề mặt kính, khoảng cách giữa các đầu lông và phân tử kính cực nhỏ, hình thành hàng tỉ <strong>tương tác van der Waals</strong>. Dù mỗi tương tác rất yếu, tổng hợp lại đủ sức nâng đỡ cả cơ thể tắc kè!
+                                    </p>
+                                </div>
+                                <div class="text-xs font-semibold text-teal-600 text-right">Bấm lần nữa để quay lại</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: DNA -->
+                    <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-72 cursor-pointer group">
+                        <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <!-- Front -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-indigo-600 to-purple-800 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Hiện tượng 3 • Sinh học phân tử</span>
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="dna" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl sm:text-2xl font-extrabold mb-2">Vai trò của liên kết hydrogen trong chuỗi xoắn kép DNA là gì?</h4>
+                                    <p class="text-indigo-100 text-sm">Chìa khóa giúp lưu giữ và nhân đôi thông tin di truyền của sự sống.</p>
+                                </div>
+                                <div class="text-xs font-semibold flex items-center gap-1.5 text-indigo-200">
+                                    <i data-lucide="rotate-cw" class="w-4 h-4"></i> Bấm để lật xem giải thích
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-indigo-500 rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                                <div>
+                                    <h5 class="font-bold text-indigo-700 text-base mb-2 flex items-center gap-2">
+                                        <i data-lucide="lightbulb" class="w-5 h-5"></i> "Khóa kéo" hoàn hảo của sự sống
+                                    </h5>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Hai mạch đơn của phân tử DNA liên kết với nhau theo nguyên tắc bổ sung nhờ các <strong>liên kết hydrogen</strong> giữa các base nitơ: <strong>A = T</strong> (2 liên kết hydrogen) và <strong>G ≡ C</strong> (3 liên kết hydrogen).
+                                    </p>
+                                    <p class="text-sm text-slate-700 leading-relaxed mt-2">
+                                        Vì liên kết hydrogen có độ bền vừa phải (không quá chặt như liên kết cộng hóa trị), hai mạch DNA đủ bền để bảo vệ gen nhưng vẫn dễ dàng tách ra khi tế bào nhân đôi DNA!
+                                    </p>
+                                </div>
+                                <div class="text-xs font-semibold text-indigo-600 text-right">Bấm lần nữa để quay lại</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Alcohol vs Oil in Water -->
+                    <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-72 cursor-pointer group">
+                        <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <!-- Front -->
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-amber-500 to-orange-700 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Hiện tượng 4 • Độ tan</span>
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl sm:text-2xl font-extrabold mb-2">Tại sao cồn (ethanol) tan vô hạn trong nước, còn dầu ăn thì tách lớp?</h4>
+                                    <p class="text-amber-100 text-sm">Quy tắc "Các chất có tương tác giống nhau dễ hòa tan vào nhau".</p>
+                                </div>
+                                <div class="text-xs font-semibold flex items-center gap-1.5 text-amber-200">
+                                    <i data-lucide="rotate-cw" class="w-4 h-4"></i> Bấm để lật xem giải thích
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-amber-500 rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                                <div>
+                                    <h5 class="font-bold text-amber-700 text-base mb-2 flex items-center gap-2">
+                                        <i data-lucide="lightbulb" class="w-5 h-5"></i> Nhóm −OH ưa nước & mạch hydrocarbon kị nước
+                                    </h5>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        • <strong>Ethanol (C<sub>2</sub>H<sub>5</sub>OH)</strong> có nhóm <strong>−OH</strong> phân cực, dễ dàng tạo <strong>liên kết hydrogen</strong> với các phân tử nước (C<sub>2</sub>H<sub>5</sub>O−H•••OH<sub>2</sub>) nên tan vô hạn trong nước.
+                                    </p>
+                                    <p class="text-sm text-slate-700 leading-relaxed mt-2">
+                                        • <strong>Dầu ăn</strong> gồm các gốc hydrocarbon dài không phân cực, không tạo được liên kết hydrogen với nước (chỉ có tương tác van der Waals yếu) nên bị các phân tử nước đẩy ra, nổi lên trên!
+                                    </p>
+                                </div>
+                                <div class="text-xs font-semibold text-amber-600 text-right">Bấm lần nữa để quay lại</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: LUYỆN TẬP TƯƠNG TÁC & TRẮC NGHIỆM                              -->
+        <!-- ===================================================================== -->
+        <section id="tab3" class="tab-content hidden space-y-10">
+            
+            <!-- PART A: INTERACTIVE CLASSIFICATION & SORTING MINI-GAMES -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Activity 1: Classification Game -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Bài Tập 1 • Phân Loại Nhanh</span>
+                            <button onclick="resetClassifyGame()" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 flex items-center gap-1">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Làm lại
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Chất nào tạo được liên kết Hydrogen với nước?</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4">Bấm chọn một chất bên dưới, sau đó bấm vào nhóm phân loại tương ứng.</p>
+
+                        <!-- Substance Pool -->
+                        <div id="classify-pool" class="flex flex-wrap gap-2 p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 min-h-[64px] mb-4">
+                            <!-- Filled by JS -->
+                        </div>
+
+                        <!-- Two Buckets -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div onclick="placeInBucket('yes')" class="cursor-pointer rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 p-3 min-h-[140px] transition-all">
+                                <div class="text-xs font-bold text-emerald-800 flex items-center gap-1.5 mb-2 pb-1.5 border-b border-emerald-200">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i> Tạo LK Hydrogen với H<sub>2</sub>O
+                                </div>
+                                <div id="bucket-yes" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <div onclick="placeInBucket('no')" class="cursor-pointer rounded-xl border-2 border-amber-200 bg-amber-50/50 hover:bg-amber-50 p-3 min-h-[140px] transition-all">
+                                <div class="text-xs font-bold text-amber-800 flex items-center gap-1.5 mb-2 pb-1.5 border-b border-amber-200">
+                                    <i data-lucide="x-circle" class="w-4 h-4 text-amber-600"></i> Chỉ có tương tác van der Waals
+                                </div>
+                                <div id="bucket-no" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="classify-feedback" class="mt-4 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 p-3 rounded-xl">
+                        💡 Mẹo: Chọn một thẻ chất ở khung trên rồi bấm vào một trong hai ô phía dưới!
+                    </div>
+                </div>
+
+                <!-- Activity 2: Boiling Point Ordering Game -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md">Bài Tập 2 • Sắp Xếp Thứ Tự</span>
+                            <div class="flex gap-2">
+                                <button onclick="switchSortChallenge(0)" id="sort-tab-0" class="text-xs font-bold px-2.5 py-1 rounded bg-teal-600 text-white">Đề 1</button>
+                                <button onclick="switchSortChallenge(1)" id="sort-tab-1" class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-600">Đề 2</button>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1" id="sort-title">Sắp xếp theo chiều TĂNG DẦN nhiệt độ sôi</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4">Sử dụng nút mũi tên lên/xuống để sắp xếp chất có nhiệt độ sôi thấp nhất ở đầu dãy (trái → phải).</p>
+
+                        <!-- Sortable Items Container -->
+                        <div id="sort-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-6">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex gap-2">
+                            <button onclick="checkSortAnswer()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-sm">
+                                Kiểm tra kết quả
+                            </button>
+                            <button onclick="resetSortChallenge()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition-all">
+                                Xáo trộn lại
+                            </button>
+                        </div>
+                        <div id="sort-feedback" class="mt-3 text-xs sm:text-sm hidden p-3 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART B: MULTIPLE CHOICE QUIZ (12 QUESTIONS) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 bg-gradient-to-r from-indigo-900 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Bài Kiểm Tra Tự Đánh Giá</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mt-1">Trắc Nghiệm Tổng Hợp (12 Câu Hỏi)</h3>
+                        <p class="text-slate-300 text-sm mt-1">Gồm đầy đủ 3 mức độ: Nhận biết • Thông hiểu • Vận dụng. Chọn đáp án để xem giải thích tức thì.</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-2xl border border-white/15 shrink-0">
+                        <div>
+                            <span class="text-xs text-slate-300 block">Điểm số hiện tại</span>
+                            <span class="text-2xl font-extrabold text-teal-400"><span id="quiz-score">0</span> / 12</span>
+                        </div>
+                        <button onclick="resetQuiz()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all" title="Làm lại toàn bộ bài trắc nghiệm">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Questions List -->
+                <div id="quiz-container" class="divide-y divide-slate-200 p-4 sm:p-6 space-y-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Quiz Summary Footer -->
+                <div id="quiz-summary" class="hidden p-6 bg-indigo-50 border-t border-indigo-100 text-center space-y-3">
+                    <h4 class="text-xl font-extrabold text-indigo-950" id="summary-title">Hoàn thành bài luyện tập!</h4>
+                    <p class="text-sm text-indigo-800 max-w-xl mx-auto" id="summary-desc"></p>
+                    <button onclick="resetQuiz()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-sm transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Luyện tập lại từ đầu
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <i data-lucide="atom" class="w-4 h-4 text-indigo-600"></i>
+                <span>Học liệu điện tử môn Hóa học THPT • Chương trình GDPT 2018</span>
+            </div>
+            <div>Thiết kế trực quan phục vụ dạy học và tự học tương tác</div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------------------
+        // 1. TAB NAVIGATION LOGIC
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Update button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+            activeBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. HYDROGEN BOND INTERACTIVE SVG SIMULATOR
+        // ---------------------------------------------------------------------
+        const hbondData = {
+            'H2O_H2O': {
+                formed: true,
+                title: 'CÓ hình thành liên kết Hydrogen (H₂O ••• H₂O)',
+                desc: 'Nguyên tử O có độ âm điện lớn (3,44) hút cặp electron về phía mình làm H mang điện tích dương (δ⁺), còn nguyên tử O ở phân tử nước bên cạnh mang điện tích âm (δ⁻) và còn 2 cặp electron hóa trị riêng → tạo lực hút tĩnh điện mạnh.',
+                svg: `
+                    <!-- Molecule 1: H2O -->
+                    <g transform="translate(150, 130)">
+                        <line x1="0" y1="0" x2="-45" y2="45" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="0" y1="0" x2="65" y2="0" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Oxygen 1 -->
+                        <circle cx="0" cy="0" r="26" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <text x="-22" y="-26" fill="#fda4af" font-weight="bold" font-size="13">δ−</text>
+                        <!-- H1 -->
+                        <circle cx="-45" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="-45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <!-- H2 (bridging) -->
+                        <circle cx="65" cy="0" r="15" fill="#38bdf8"/>
+                        <text x="65" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <text x="65" y="-22" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="13">δ+</text>
+                    </g>
+
+                    <!-- Hydrogen Bond Dots -->
+                    <g class="animate-glow">
+                        <line x1="238" y1="130" x2="345" y2="130" stroke="#fbbf24" stroke-width="5" stroke-dasharray="4, 10" stroke-linecap="round"/>
+                        <text x="292" y="112" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="12">Liên kết Hydrogen</text>
+                    </g>
+
+                    <!-- Molecule 2: H2O -->
+                    <g transform="translate(380, 130)">
+                        <line x1="0" y1="0" x2="45" y2="-45" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="0" y1="0" x2="45" y2="45" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Lone pairs hint -->
+                        <circle cx="-26" cy="-10" r="3" fill="#fde047"/>
+                        <circle cx="-26" cy="10" r="3" fill="#fde047"/>
+                        <!-- Oxygen 2 -->
+                        <circle cx="0" cy="0" r="26" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <text x="0" y="-32" text-anchor="middle" fill="#fda4af" font-weight="bold" font-size="13">δ−</text>
+                        <!-- H3 & H4 -->
+                        <circle cx="45" cy="-45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="-40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="45" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                    </g>
+                `
+            },
+            'HF_HF': {
+                formed: true,
+                title: 'CÓ hình thành liên kết Hydrogen (HF ••• HF)',
+                desc: 'Fluorine (F) có độ âm điện lớn nhất bảng tuần hoàn (3,98). Liên kết H−F phân cực rất mạnh, nguyên tử H linh động (δ⁺) hút mạnh cặp electron riêng trên nguyên tử F (δ⁻) của phân tử HF bên cạnh.',
+                svg: `
+                    <!-- Molecule 1: HF -->
+                    <g transform="translate(130, 130)">
+                        <line x1="0" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="0" cy="0" r="24" fill="#10b981"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">F</text>
+                        <text x="0" y="-30" text-anchor="middle" fill="#6ee7b7" font-weight="bold" font-size="13">δ−</text>
+                        
+                        <circle cx="75" cy="0" r="15" fill="#38bdf8"/>
+                        <text x="75" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <text x="75" y="-22" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="13">δ+</text>
+                    </g>
+
+                    <!-- H-Bond -->
+                    <g class="animate-glow">
+                        <line x1="228" y1="130" x2="340" y2="130" stroke="#fbbf24" stroke-width="5" stroke-dasharray="4, 10" stroke-linecap="round"/>
+                        <text x="284" y="112" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="12">Liên kết Hydrogen</text>
+                    </g>
+
+                    <!-- Molecule 2: HF -->
+                    <g transform="translate(372, 130)">
+                        <line x1="0" y1="0" x2="75" y2="-35" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="-24" cy="-8" r="3" fill="#fde047"/>
+                        <circle cx="-24" cy="8" r="3" fill="#fde047"/>
+                        <circle cx="0" cy="0" r="24" fill="#10b981"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">F</text>
+                        <text x="0" y="-30" text-anchor="middle" fill="#6ee7b7" font-weight="bold" font-size="13">δ−</text>
+
+                        <circle cx="75" cy="-35" r="15" fill="#38bdf8"/>
+                        <text x="75" y="-30" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <text x="75" y="-56" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="13">δ+</text>
+                    </g>
+                `
+            },
+            'NH3_H2O': {
+                formed: true,
+                title: 'CÓ hình thành liên kết Hydrogen (NH₃ ••• H₂O)',
+                desc: 'Nguyên tử Nitrogen (N) trong NH₃ có độ âm điện lớn (3,04) và còn 1 cặp electron hóa trị riêng nên dễ dàng nhận liên kết hydrogen từ nguyên tử H (δ⁺) của phân tử nước (và ngược lại). Điều này giải thích khí NH₃ tan rất nhiều trong nước!',
+                svg: `
+                    <!-- H2O -->
+                    <g transform="translate(145, 130)">
+                        <line x1="0" y1="0" x2="-40" y2="45" stroke="#94a3b8" stroke-width="5"/>
+                        <line x1="0" y1="0" x2="65" y2="0" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="0" cy="0" r="25" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <text x="0" y="-32" text-anchor="middle" fill="#fda4af" font-weight="bold" font-size="13">δ−</text>
+                        <circle cx="-40" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="-40" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="65" cy="0" r="15" fill="#38bdf8"/>
+                        <text x="65" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <text x="65" y="-22" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="13">δ+</text>
+                    </g>
+
+                    <!-- H-Bond -->
+                    <g class="animate-glow">
+                        <line x1="232" y1="130" x2="342" y2="130" stroke="#fbbf24" stroke-width="5" stroke-dasharray="4, 10" stroke-linecap="round"/>
+                        <text x="287" y="112" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="12">Liên kết Hydrogen</text>
+                    </g>
+
+                    <!-- NH3 -->
+                    <g transform="translate(375, 130)">
+                        <line x1="0" y1="0" x2="45" y2="-45" stroke="#94a3b8" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="55" y2="0" stroke="#94a3b8" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="45" y2="45" stroke="#94a3b8" stroke-width="4"/>
+                        <circle cx="-26" cy="-7" r="3" fill="#fde047"/>
+                        <circle cx="-26" cy="7" r="3" fill="#fde047"/>
+                        <circle cx="0" cy="0" r="25" fill="#6366f1"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">N</text>
+                        <text x="0" y="-32" text-anchor="middle" fill="#a5b4fc" font-weight="bold" font-size="13">δ−</text>
+                        <circle cx="45" cy="-45" r="14" fill="#38bdf8"/>
+                        <text x="45" y="-40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                        <circle cx="55" cy="0" r="14" fill="#38bdf8"/>
+                        <text x="55" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                        <circle cx="45" cy="45" r="14" fill="#38bdf8"/>
+                        <text x="45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                    </g>
+                `
+            },
+            'ROH_H2O': {
+                formed: true,
+                title: 'CÓ hình thành liên kết Hydrogen (C₂H₅OH ••• H₂O)',
+                desc: 'Phân tử ethanol (C₂H₅OH) có nhóm −OH chứa nguyên tử O âm điện và nguyên tử H linh động nên tạo được liên kết hydrogen với nước ở cả hai chiều (O của rượu hút H của nước và ngược lại).',
+                svg: `
+                    <!-- C2H5OH -->
+                    <g transform="translate(135, 130)">
+                        <line x1="-55" y1="0" x2="0" y2="0" stroke="#94a3b8" stroke-width="5"/>
+                        <line x1="0" y1="0" x2="65" y2="0" stroke="#94a3b8" stroke-width="5"/>
+                        <!-- Ethyl group -->
+                        <rect x="-95" y="-20" width="66" height="40" rx="12" fill="#475569"/>
+                        <text x="-62" y="5" text-anchor="middle" fill="white" font-weight="bold" font-size="13">C₂H₅</text>
+                        <!-- O -->
+                        <circle cx="0" cy="0" r="24" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <text x="0" y="-30" text-anchor="middle" fill="#fda4af" font-weight="bold" font-size="13">δ−</text>
+                        <!-- H -->
+                        <circle cx="65" cy="0" r="15" fill="#38bdf8"/>
+                        <text x="65" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <text x="65" y="-22" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="13">δ+</text>
+                    </g>
+
+                    <!-- H-Bond -->
+                    <g class="animate-glow">
+                        <line x1="222" y1="130" x2="340" y2="130" stroke="#fbbf24" stroke-width="5" stroke-dasharray="4, 10" stroke-linecap="round"/>
+                        <text x="281" y="112" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="12">Liên kết Hydrogen</text>
+                    </g>
+
+                    <!-- H2O -->
+                    <g transform="translate(375, 130)">
+                        <line x1="0" y1="0" x2="45" y2="-45" stroke="#94a3b8" stroke-width="5"/>
+                        <line x1="0" y1="0" x2="45" y2="45" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="-26" cy="-8" r="3" fill="#fde047"/>
+                        <circle cx="-26" cy="8" r="3" fill="#fde047"/>
+                        <circle cx="0" cy="0" r="25" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <text x="0" y="-32" text-anchor="middle" fill="#fda4af" font-weight="bold" font-size="13">δ−</text>
+                        <circle cx="45" cy="-45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="-40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="45" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                    </g>
+                `
+            },
+            'CH4_H2O': {
+                formed: false,
+                title: 'KHÔNG hình thành liên kết Hydrogen (CH₄ và H₂O)',
+                desc: 'Trong phân tử methane (CH₄), nguyên tử H liên kết với Carbon (C). Carbon có độ âm điện nhỏ (2,55) nên liên kết C−H hầu như không phân cực và C không còn cặp electron riêng → Không thỏa mãn điều kiện F, O, N. Giữa CH₄ và H₂O chỉ có tương tác van der Waals rất yếu (CH₄ hầu như không tan trong nước).',
+                svg: `
+                    <!-- CH4 -->
+                    <g transform="translate(150, 130)">
+                        <line x1="0" y1="0" x2="0" y2="-50" stroke="#64748b" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="0" y2="50" stroke="#64748b" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="-50" y2="0" stroke="#64748b" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="50" y2="0" stroke="#64748b" stroke-width="4"/>
+                        <circle cx="0" cy="0" r="24" fill="#475569"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">C</text>
+                        <circle cx="0" cy="-50" r="14" fill="#94a3b8"/>
+                        <text x="0" y="-45" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                        <circle cx="0" cy="50" r="14" fill="#94a3b8"/>
+                        <text x="0" y="55" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                        <circle cx="-50" cy="0" r="14" fill="#94a3b8"/>
+                        <text x="-50" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                        <circle cx="50" cy="0" r="14" fill="#94a3b8"/>
+                        <text x="50" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">H</text>
+                    </g>
+
+                    <!-- No Bond Barrier -->
+                    <g>
+                        <line x1="285" y1="65" x2="285" y2="195" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,6"/>
+                        <circle cx="285" cy="130" r="18" fill="#ef4444"/>
+                        <text x="285" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="18">✕</text>
+                        <text x="285" y="52" text-anchor="middle" fill="#f87171" font-weight="bold" font-size="12">Không có LK Hydrogen</text>
+                    </g>
+
+                    <!-- H2O -->
+                    <g transform="translate(410, 130)">
+                        <line x1="0" y1="0" x2="45" y2="-45" stroke="#94a3b8" stroke-width="5"/>
+                        <line x1="0" y1="0" x2="45" y2="45" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="0" cy="0" r="25" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <circle cx="45" cy="-45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="-40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="45" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                    </g>
+                `
+            },
+            'HCl_H2O': {
+                formed: false,
+                title: 'KHÔNG hình thành liên kết Hydrogen điển hình (HCl và H₂O)',
+                desc: 'Mặc dù Chlorine (Cl) có độ âm điện khá lớn (3,16), nhưng bán kính nguyên tử Cl lớn (3 lớp electron) nên mật độ điện tích âm quá loãng, không đủ sức tạo liên kết hydrogen bền như F, O, N. (Khi tan trong nước, HCl điện li hoàn toàn thành ion H⁺ và Cl⁻).',
+                svg: `
+                    <!-- HCl -->
+                    <g transform="translate(135, 130)">
+                        <line x1="0" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="0" cy="0" r="32" fill="#84cc16"/>
+                        <text x="0" y="6" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="16">Cl</text>
+                        <text x="0" y="-38" text-anchor="middle" fill="#bef264" font-size="11">(Bán kính lớn)</text>
+                        <circle cx="75" cy="0" r="15" fill="#38bdf8"/>
+                        <text x="75" y="5" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                    </g>
+
+                    <!-- No Bond Barrier -->
+                    <g>
+                        <line x1="285" y1="65" x2="285" y2="195" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,6"/>
+                        <circle cx="285" cy="130" r="18" fill="#ef4444"/>
+                        <text x="285" y="136" text-anchor="middle" fill="white" font-weight="bold" font-size="18">✕</text>
+                        <text x="285" y="52" text-anchor="middle" fill="#f87171" font-weight="bold" font-size="12">Không tạo LK Hydrogen</text>
+                    </g>
+
+                    <!-- H2O -->
+                    <g transform="translate(410, 130)">
+                        <line x1="0" y1="0" x2="45" y2="-45" stroke="#94a3b8" stroke-width="5"/>
+                        <line x1="0" y1="0" x2="45" y2="45" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="0" cy="0" r="25" fill="#e11d48"/>
+                        <text x="0" y="6" text-anchor="middle" fill="white" font-weight="bold" font-size="16">O</text>
+                        <circle cx="45" cy="-45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="-40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="45" cy="45" r="15" fill="#38bdf8"/>
+                        <text x="45" y="50" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                    </g>
+                `
+            }
+        };
+
+        function selectHBondPair(pairKey) {
+            const data = hbondData[pairKey];
+            // Update buttons
+            document.querySelectorAll('.hbond-pair-btn').forEach(btn => {
+                if (btn.dataset.pair === pairKey) {
+                    btn.className = 'hbond-pair-btn active px-3 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-semibold text-xs sm:text-sm transition-all text-center';
+                } else {
+                    btn.className = 'hbond-pair-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm transition-all text-center';
+                }
+            });
+
+            // Update SVG
+            document.getElementById('hbond-svg').innerHTML = data.svg;
+
+            // Update Explanation
+            const expBox = document.getElementById('hbond-explanation');
+            if (data.formed) {
+                expBox.className = 'mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 transition-all';
+                expBox.innerHTML = `
+                    <div class="font-bold text-emerald-800 flex items-center gap-2 mb-1">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                        <span>${data.title}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">${data.desc}</p>
+                `;
+            } else {
+                expBox.className = 'mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 transition-all';
+                expBox.innerHTML = `
+                    <div class="font-bold text-rose-800 flex items-center gap-2 mb-1">
+                        <i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+                        <span>${data.title}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-rose-900 leading-relaxed">${data.desc}</p>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. BOILING POINT ANOMALY CHART (SVG)
+        // ---------------------------------------------------------------------
+        const boilingChartData = {
+            'VIA': {
+                title: 'Nhiệt độ sôi (°C) các hợp chất hydride nhóm VIA',
+                items: [
+                    { label: 'H₂O', M: 18, bp: 100, hbond: true },
+                    { label: 'H₂S', M: 34, bp: -60, hbond: false },
+                    { label: 'H₂Se', M: 81, bp: -41, hbond: false },
+                    { label: 'H₂Te', M: 130, bp: -2, hbond: false }
+                ],
+                notes: `
+                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <span class="text-xs font-bold text-rose-700 uppercase">Điểm bất thường: H₂O (+100 °C)</span>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                            Nếu không có liên kết hydrogen, nhiệt độ sôi của H<sub>2</sub>O dự đoán chỉ khoảng <strong>−80 °C</strong> (thể khí!). Nhờ liên kết hydrogen bền vững, nước sôi ở <strong>100 °C</strong>, tồn tại ở thể lỏng duy trì sự sống trên Trái Đất.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 uppercase">Xu hướng từ H₂S → H₂Te</span>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Các chất này không có liên kết hydrogen, nhiệt độ sôi tăng dần từ −60 °C đến −2 °C do <strong>tương tác van der Waals tăng</strong> theo khối lượng phân tử.
+                        </p>
+                    </div>
+                `
+            },
+            'VIIA': {
+                title: 'Nhiệt độ sôi (°C) các hydrogen halide nhóm VIIA',
+                items: [
+                    { label: 'HF', M: 20, bp: 19.5, hbond: true },
+                    { label: 'HCl', M: 36.5, bp: -85, hbond: false },
+                    { label: 'HBr', M: 81, bp: -67, hbond: false },
+                    { label: 'HI', M: 128, bp: -35, hbond: false }
+                ],
+                notes: `
+                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <span class="text-xs font-bold text-rose-700 uppercase">Điểm bất thường: HF (+19,5 °C)</span>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                            HF có khối lượng phân tử nhỏ nhất (M = 20) nhưng lại có nhiệt độ sôi cao nhất dãy (+19,5 °C) do hình thành <strong>liên kết hydrogen</strong> mạnh giữa các phân tử HF.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 uppercase">Xu hướng từ HCl → HI</span>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Từ HCl (−85 °C) → HBr (−67 °C) → HI (−35 °C) không có liên kết hydrogen, nhiệt độ sôi tăng đều theo chiều tăng của <strong>tương tác van der Waals</strong>.
+                        </p>
+                    </div>
+                `
+            },
+            'VA': {
+                title: 'Nhiệt độ sôi (°C) các hợp chất hydride nhóm VA',
+                items: [
+                    { label: 'NH₃', M: 17, bp: -33, hbond: true },
+                    { label: 'PH₃', M: 34, bp: -88, hbond: false },
+                    { label: 'AsH₃', M: 78, bp: -62, hbond: false },
+                    { label: 'SbH₃', M: 125, bp: -17, hbond: false }
+                ],
+                notes: `
+                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <span class="text-xs font-bold text-rose-700 uppercase">Điểm bất thường: NH₃ (−33 °C)</span>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                            NH<sub>3</sub> có nhiệt độ sôi (−33 °C) cao hơn hẳn PH<sub>3</sub> (−88 °C) và AsH<sub>3</sub> (−62 °C) nhờ có <strong>liên kết hydrogen</strong> giữa các phân tử NH<sub>3</sub>.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 uppercase">Lưu ý thú vị: SbH₃ (−17 °C)</span>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            SbH<sub>3</sub> có M rất lớn (125) nên tương tác van der Waals của nó lớn vượt qua cả liên kết hydrogen tương đối yếu của NH<sub>3</sub>!
+                        </p>
+                    </div>
+                `
+            }
+        };
+
+        function renderBoilingChart(groupKey) {
+            // Update buttons
+            ['VIA', 'VIIA', 'VA'].forEach(g => {
+                const btn = document.getElementById('chart-btn-' + g);
+                if (g === groupKey) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                }
+            });
+
+            const data = boilingChartData[groupKey];
+            document.getElementById('boiling-chart-notes').innerHTML = data.notes;
+
+            // Render SVG Line & Point Chart
+            // Y-axis range: -120°C to +120°C -> mapped to y=250 down to y=40
+            const minTemp = -120, maxTemp = 120;
+            const yTop = 45, yBottom = 250;
+            const mapY = (temp) => yBottom - ((temp - minTemp) / (maxTemp - minTemp)) * (yBottom - yTop);
+            const yZero = mapY(0);
+
+            const xPositions = [130, 265, 400, 535];
+            let gridLines = '';
+            [-100, -50, 0, 50, 100].forEach(t => {
+                const y = mapY(t);
+                const isZero = t === 0;
+                gridLines += `
+                    <line x1="75" y1="${y}" x2="590" y2="${y}" stroke="${isZero ? '#64748b' : '#cbd5e1'}" stroke-width="${isZero ? '1.5' : '1'}" stroke-dasharray="${isZero ? '' : '4,4'}"/>
+                    <text x="65" y="${y + 4}" text-anchor="end" fill="#475569" font-size="11" font-weight="${isZero ? 'bold' : 'normal'}">${t}°C</text>
+                `;
+            });
+
+            // Build path
+            let pointsStr = data.items.map((item, idx) => `${xPositions[idx]},${mapY(item.bp)}`).join(' ');
+            
+            let nodesHtml = '';
+            data.items.forEach((item, idx) => {
+                const cx = xPositions[idx];
+                const cy = mapY(item.bp);
+                const color = item.hbond ? '#e11d48' : '#4f46e5';
+                nodesHtml += `
+                    <!-- Vertical guide -->
+                    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yBottom}" stroke="#e2e8f0" stroke-width="1"/>
+                    <!-- Point -->
+                    <circle cx="${cx}" cy="${cy}" r="${item.hbond ? 9 : 7}" fill="${color}" stroke="white" stroke-width="2.5"/>
+                    <!-- Value label -->
+                    <rect x="${cx - 28}" y="${cy - 28}" width="56" height="20" rx="6" fill="${item.hbond ? '#ffe4e6' : '#eef2ff'}"/>
+                    <text x="${cx}" y="${cy - 14}" text-anchor="middle" fill="${color}" font-weight="bold" font-size="11">${item.bp > 0 ? '+' + item.bp : item.bp}°C</text>
+                    <!-- X-axis Molecule Name -->
+                    <text x="${cx}" y="${yBottom + 20}" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">${item.label}</text>
+                    <text x="${cx}" y="${yBottom + 35}" text-anchor="middle" fill="#64748b" font-size="10">(M = ${item.M})</text>
+                `;
+            });
+
+            document.getElementById('boiling-chart-svg').innerHTML = `
+                <text x="330" y="20" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="13">${data.title}</text>
+                ${gridLines}
+                <polyline fill="none" stroke="#6366f1" stroke-width="3" points="${pointsStr}"/>
+                ${nodesHtml}
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. VAN DER WAALS INTERACTIVE SLIDER SIMULATION
+        // ---------------------------------------------------------------------
+        const vdwDatasets = {
+            halogen: [
+                { name: 'F₂', fullName: 'Fluorine (F₂)', e: 18, M: 38, bp: '−188 °C', state: 'Thể Khí (Vàng lục nhạt)', stateColor: 'sky', radius: 18, gap: 115, strength: 'Rất yếu' },
+                { name: 'Cl₂', fullName: 'Chlorine (Cl₂)', e: 34, M: 71, bp: '−34 °C', state: 'Thể Khí (Vàng lục)', stateColor: 'sky', radius: 24, gap: 92, strength: 'Yếu' },
+                { name: 'Br₂', fullName: 'Bromine (Br₂)', e: 70, M: 160, bp: '+59 °C', state: 'Thể Lỏng (Đỏ nâu)', stateColor: 'amber', radius: 31, gap: 68, strength: 'Trung bình' },
+                { name: 'I₂', fullName: 'Iodine (I₂)', e: 106, M: 254, bp: '+184 °C', state: 'Thể Rắn (Tím đen)', stateColor: 'rose', radius: 38, gap: 46, strength: 'Khá lớn' }
+            ],
+            noble: [
+                { name: 'He', fullName: 'Helium (He)', e: 2, M: 4, bp: '−269 °C', state: 'Thể Khí', stateColor: 'sky', radius: 15, gap: 125, strength: 'Cực kỳ yếu' },
+                { name: 'Ne', fullName: 'Neon (Ne)', e: 10, M: 20, bp: '−246 °C', state: 'Thể Khí', stateColor: 'sky', radius: 21, gap: 105, strength: 'Rất yếu' },
+                { name: 'Ar', fullName: 'Argon (Ar)', e: 18, M: 40, bp: '−186 °C', state: 'Thể Khí', stateColor: 'sky', radius: 27, gap: 85, strength: 'Yếu' },
+                { name: 'Xe', fullName: 'Xenon (Xe)', e: 54, M: 131, bp: '−108 °C', state: 'Thể Khí (Nặng)', stateColor: 'indigo', radius: 36, gap: 60, strength: 'Lớn hơn hẳn He' }
+            ]
+        };
+
+        let currentVdwSeries = 'halogen';
+
+        function setVdwSeries(series) {
+            currentVdwSeries = series;
+            document.getElementById('vdw-btn-halogen').className = series === 'halogen' 
+                ? 'px-2.5 py-1 rounded-md bg-white text-teal-700 shadow-sm' 
+                : 'px-2.5 py-1 rounded-md text-slate-600';
+            document.getElementById('vdw-btn-noble').className = series === 'noble' 
+                ? 'px-2.5 py-1 rounded-md bg-white text-teal-700 shadow-sm' 
+                : 'px-2.5 py-1 rounded-md text-slate-600';
+            
+            const slider = document.getElementById('vdw-slider');
+            updateVdwSimulation(slider.value);
+        }
+
+        function updateVdwSimulation(index) {
+            const list = vdwDatasets[currentVdwSeries];
+            const item = list[index];
+
+            // Render top labels
+            document.getElementById('vdw-labels').innerHTML = list.map((el, i) => 
+                `<span class="${i == index ? 'text-teal-700 font-extrabold scale-110' : ''} transition-all">${el.name}</span>`
+            ).join('');
+
+            // Update state badge
+            const badge = document.getElementById('vdw-state-badge');
+            badge.textContent = item.state;
+            badge.className = `absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-${item.stateColor}-500/20 text-${item.stateColor}-300 border border-${item.stateColor}-500/40`;
+
+            // Update stats panel
+            document.getElementById('vdw-stats').innerHTML = `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="text-[11px] text-slate-500 block">Chất đang xét</span>
+                    <span class="text-base font-extrabold text-slate-900">${item.fullName}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-100">
+                        <span class="text-[11px] text-teal-700 block">Tổng số e</span>
+                        <span class="text-sm font-extrabold text-teal-900">${item.e} electron</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100">
+                        <span class="text-[11px] text-indigo-700 block">Nhiệt độ sôi</span>
+                        <span class="text-sm font-extrabold text-indigo-900">${item.bp}</span>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
+                    <span class="text-[11px] text-amber-800 block">Tương tác van der Waals</span>
+                    <span class="text-sm font-bold text-amber-950">${item.strength} (M = ${item.M})</span>
+                </div>
+            `;
+
+            // Draw SVG molecules with induced dipole glow
+            const centerX = 180;
+            const centerY = 115;
+            const x1 = centerX - item.gap / 2 - item.radius * 0.4;
+            const x2 = centerX + item.gap / 2 + item.radius * 0.4;
+            const lineWidth = parseInt(index) + 1.5;
+
+            document.getElementById('vdw-svg').innerHTML = `
+                <defs>
+                    <radialGradient id="cloudGrad1" cx="65%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+                    </radialGradient>
+                    <radialGradient id="cloudGrad2" cx="35%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.7"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Van der Waals Attraction Lines -->
+                <g class="animate-glow">
+                    <line x1="${x1 + item.radius}" y1="${centerY - 8}" x2="${x2 - item.radius}" y2="${centerY - 8}" stroke="#2dd4bf" stroke-width="${lineWidth}" stroke-dasharray="3,5"/>
+                    <line x1="${x1 + item.radius}" y1="${centerY}" x2="${x2 - item.radius}" y2="${centerY}" stroke="#2dd4bf" stroke-width="${lineWidth + 1}" stroke-dasharray="3,5"/>
+                    <line x1="${x1 + item.radius}" y1="${centerY + 8}" x2="${x2 - item.radius}" y2="${centerY + 8}" stroke="#2dd4bf" stroke-width="${lineWidth}" stroke-dasharray="3,5"/>
+                </g>
+
+                <!-- Particle 1 -->
+                <g transform="translate(${x1}, ${centerY})">
+                    <circle cx="0" cy="0" r="${item.radius}" fill="url(#cloudGrad1)" stroke="#fda4af" stroke-width="1.5"/>
+                    <text x="0" y="5" text-anchor="middle" fill="white" font-weight="bold" font-size="13">${item.name}</text>
+                    <text x="${item.radius - 8}" y="${-item.radius + 8}" fill="#fda4af" font-size="11" font-weight="bold">δ−</text>
+                </g>
+
+                <!-- Particle 2 -->
+                <g transform="translate(${x2}, ${centerY})">
+                    <circle cx="0" cy="0" r="${item.radius}" fill="url(#cloudGrad2)" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="0" y="5" text-anchor="middle" fill="white" font-weight="bold" font-size="13">${item.name}</text>
+                    <text x="${-item.radius + 2}" y="${-item.radius + 8}" fill="#7dd3fc" font-size="11" font-weight="bold">δ+</text>
+                </g>
+
+                <text x="180" y="198" text-anchor="middle" fill="#94a3b8" font-size="11">Tương tác lưỡng cực tạm thời – cảm ứng</text>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. TAB 3: MINI-GAME 1 - CLASSIFICATION
+        // ---------------------------------------------------------------------
+        const classifyItemsData = [
+            { id: 'c1', label: 'CH<sub>3</sub>OH', bucket: 'yes', reason: 'CH₃OH (methanol) có nhóm −OH tạo được liên kết hydrogen với nước.' },
+            { id: 'c2', label: 'CH<sub>4</sub>', bucket: 'no', reason: 'CH₄ không phân cực, không có H gắn F, O, N nên chỉ có tương tác van der Waals.' },
+            { id: 'c3', label: 'NH<sub>3</sub>', bucket: 'yes', reason: 'NH₃ có nguyên tử N âm điện và cặp electron riêng nên tạo liên kết hydrogen mạnh với H₂O.' },
+            { id: 'c4', label: 'CO<sub>2</sub>', bucket: 'no', reason: 'CO₂ là phân tử thẳng không phân cực, không tạo liên kết hydrogen với nước.' },
+            { id: 'c5', label: 'HF', bucket: 'yes', reason: 'HF có nguyên tử F âm điện lớn nhất, tạo liên kết hydrogen rất bền với H₂O.' },
+            { id: 'c6', label: 'C<sub>2</sub>H<sub>6</sub>', bucket: 'no', reason: 'C₂H₆ (ethane) là hydrocarbon chỉ chứa liên kết C−C và C−H, chỉ có tương tác van der Waals.' }
+        ];
+
+        let selectedClassifyId = null;
+        let placedCount = 0;
+
+        function initClassifyGame() {
+            selectedClassifyId = null;
+            placedCount = 0;
+            const pool = document.getElementById('classify-pool');
+            document.getElementById('bucket-yes').innerHTML = '';
+            document.getElementById('bucket-no').innerHTML = '';
+            document.getElementById('classify-feedback').innerHTML = '💡 Mẹo: Bấm chọn một thẻ chất ở khung trên rồi bấm vào một trong hai ô phía dưới!';
+            document.getElementById('classify-feedback').className = 'mt-4 text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 p-3 rounded-xl';
+
+            pool.innerHTML = classifyItemsData.map(item => `
+                <button id="${item.id}" onclick="selectClassifyItem('${item.id}')" class="classify-chip px-3 py-1.5 rounded-lg bg-white border-2 border-slate-200 hover:border-indigo-400 font-bold text-sm text-slate-800 shadow-sm transition-all">
+                    ${item.label}
+                </button>
+            `).join('');
+        }
+
+        function selectClassifyItem(id) {
+            selectedClassifyId = id;
+            document.querySelectorAll('.classify-chip').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'scale-105');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            const active = document.getElementById(id);
+            if (active) {
+                active.classList.remove('border-slate-200', 'bg-white');
+                active.classList.add('border-indigo-600', 'bg-indigo-50', 'scale-105');
+            }
+        }
+
+        function placeInBucket(targetBucket) {
+            if (!selectedClassifyId) {
+                const fb = document.getElementById('classify-feedback');
+                fb.innerHTML = '⚠️ Bạn hãy bấm chọn một thẻ chất ở khung phía trên trước nhé!';
+                fb.className = 'mt-4 text-xs sm:text-sm font-medium text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl';
+                return;
+            }
+
+            const itemObj = classifyItemsData.find(x => x.id === selectedClassifyId);
+            const fb = document.getElementById('classify-feedback');
+
+            if (itemObj.bucket === targetBucket) {
+                // Correct!
+                const chip = document.getElementById(selectedClassifyId);
+                chip.remove();
+                selectedClassifyId = null;
+                placedCount++;
+
+                const badgeColor = targetBucket === 'yes' ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white';
+                document.getElementById('bucket-' + targetBucket).innerHTML += `
+                    <span class="px-2.5 py-1 rounded-lg ${badgeColor} font-bold text-xs shadow-sm">${itemObj.label}</span>
+                `;
+
+                if (placedCount === classifyItemsData.length) {
+                    fb.innerHTML = '🎉 <strong>Xuất sắc!</strong> Bạn đã phân loại chính xác toàn bộ 6 chất!';
+                    fb.className = 'mt-4 text-xs sm:text-sm font-medium text-emerald-900 bg-emerald-100 border border-emerald-300 p-3 rounded-xl';
+                } else {
+                    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${itemObj.reason}`;
+                    fb.className = 'mt-4 text-xs sm:text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 p-3 rounded-xl';
+                }
+            } else {
+                // Incorrect
+                fb.innerHTML = `❌ <strong>Chưa đúng rồi!</strong> Gợi ý: ${itemObj.reason}`;
+                fb.className = 'mt-4 text-xs sm:text-sm font-medium text-rose-800 bg-rose-50 border border-rose-200 p-3 rounded-xl';
+            }
+        }
+
+        function resetClassifyGame() {
+            initClassifyGame();
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. TAB 3: MINI-GAME 2 - SORTING BOILING POINTS
+        // ---------------------------------------------------------------------
+        const sortChallenges = [
+            {
+                title: 'Đề 1: Sắp xếp theo chiều TĂNG DẦN nhiệt độ sôi (nhóm VIA & VA)',
+                correctOrder: ['CH4', 'H2S', 'NH3', 'H2O'],
+                items: [
+                    { id: 'CH4', label: 'CH<sub>4</sub>', bp: '−162 °C' },
+                    { id: 'H2S', label: 'H<sub>2</sub>S', bp: '−60 °C' },
+                    { id: 'NH3', label: 'NH<sub>3</sub>', bp: '−33 °C' },
+                    { id: 'H2O', label: 'H<sub>2</sub>O', bp: '+100 °C' }
+                ],
+                explanation: 'CH₄ (−162°C, M=16, không LK hydrogen) < H₂S (−60°C, M=34, không LK hydrogen) < NH₃ (−33°C, có LK hydrogen) < H₂O (+100°C, có LK hydrogen bền hơn NH₃).'
+            },
+            {
+                title: 'Đề 2: Sắp xếp theo chiều TĂNG DẦN nhiệt độ sôi (Dãy Halogen)',
+                correctOrder: ['F2', 'Cl2', 'Br2', 'I2'],
+                items: [
+                    { id: 'F2', label: 'F<sub>2</sub>', bp: '−188 °C' },
+                    { id: 'Cl2', label: 'Cl<sub>2</sub>', bp: '−34 °C' },
+                    { id: 'Br2', label: 'Br<sub>2</sub>', bp: '+59 °C' },
+                    { id: 'I2', label: 'I<sub>2</sub>', bp: '+184 °C' }
+                ],
+                explanation: 'Các đơn chất halogen đều không phân cực, từ F₂ → Cl₂ → Br₂ → I₂ số electron và khối lượng phân tử tăng dần làm tương tác van der Waals tăng → nhiệt độ sôi tăng dần.'
+            }
+        ];
+
+        let activeSortIdx = 0;
+        let currentSortList = [];
+
+        function switchSortChallenge(idx) {
+            activeSortIdx = idx;
+            document.getElementById('sort-tab-0').className = idx === 0 ? 'text-xs font-bold px-2.5 py-1 rounded bg-teal-600 text-white' : 'text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-600';
+            document.getElementById('sort-tab-1').className = idx === 1 ? 'text-xs font-bold px-2.5 py-1 rounded bg-teal-600 text-white' : 'text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-600';
+            resetSortChallenge();
+        }
+
+        function resetSortChallenge() {
+            const challenge = sortChallenges[activeSortIdx];
+            document.getElementById('sort-title').textContent = challenge.title;
+            document.getElementById('sort-feedback').classList.add('hidden');
+            
+            // Shuffle items
+            currentSortList = [...challenge.items].sort(() => Math.random() - 0.5);
+            // Ensure not already solved on load
+            if (currentSortList.map(x => x.id).join(',') === challenge.correctOrder.join(',')) {
+                currentSortList.reverse();
+            }
+            renderSortList();
+        }
+
+        function renderSortList() {
+            const container = document.getElementById('sort-container');
+            container.innerHTML = currentSortList.map((item, idx) => `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-400">Vị trí #${idx + 1}</span>
+                    <span class="text-lg font-extrabold text-slate-900">${item.label}</span>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <button onclick="moveSortItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-teal-50 disabled:opacity-30 text-slate-700" title="Chuyển sang trái">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="moveSortItem(${idx}, 1)" ${idx === currentSortList.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-teal-50 disabled:opacity-30 text-slate-700" title="Chuyển sang phải">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function moveSortItem(index, dir) {
+            const newIdx = index + dir;
+            if (newIdx < 0 || newIdx >= currentSortList.length) return;
+            const temp = currentSortList[index];
+            currentSortList[index] = currentSortList[newIdx];
+            currentSortList[newIdx] = temp;
+            renderSortList();
+        }
+
+        function checkSortAnswer() {
+            const challenge = sortChallenges[activeSortIdx];
+            const userOrder = currentSortList.map(x => x.id);
+            const isCorrect = userOrder.join(',') === challenge.correctOrder.join(',');
+            const fb = document.getElementById('sort-feedback');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                fb.className = 'mt-3 text-xs sm:text-sm p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900';
+                fb.innerHTML = `🎉 <strong>Chính xác tuyệt đối!</strong><br>${challenge.explanation}`;
+            } else {
+                fb.className = 'mt-3 text-xs sm:text-sm p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `❌ <strong>Thứ tự chưa đúng!</strong> Hãy nhớ chất có liên kết hydrogen (H<sub>2</sub>O, NH<sub>3</sub>) hoặc khối lượng phân tử lớn hơn sẽ có nhiệt độ sôi cao hơn.`;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. TAB 3: MULTIPLE CHOICE QUIZ (12 QUESTIONS)
+        // ---------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                level: 'Nhận biết',
+                q: 'Liên kết hydrogen thường được hình thành giữa nguyên tử H (đã liên kết với nguyên tử có độ âm điện lớn) với nguyên tử nào sau đây?',
+                options: ['F, O, N', 'C, H, O', 'Cl, Br, I', 'S, P, Si'],
+                answer: 0,
+                explain: 'Điều kiện hình thành liên kết hydrogen là nguyên tử H linh động liên kết với một trong ba nguyên tử có độ âm điện lớn và bán kính nhỏ: Fluorine (F), Oxygen (O), Nitrogen (N).'
+            },
+            {
+                level: 'Nhận biết',
+                q: 'Trong biểu diễn công thức hóa học, liên kết hydrogen giữa các phân tử thường được kí hiệu bằng dấu hiệu nào?',
+                options: ['Một nét gạch liền (−)', 'Hai nét gạch song song (=)', 'Dấu ba chấm (•••)', 'Mũi tên cho - nhận (→)'],
+                answer: 2,
+                explain: 'Liên kết hydrogen yếu hơn nhiều so với liên kết cộng hóa trị nên được kí hiệu bằng dấu ba chấm (•••), ví dụ: H−O−H•••OH₂.'
+            },
+            {
+                level: 'Nhận biết',
+                q: 'Tương tác van der Waals tồn tại ở những đối tượng nào sau đây?',
+                options: [
+                    'Chỉ giữa các phân tử phân cực mạnh.',
+                    'Chỉ giữa các phân tử có chứa nguyên tử hydrogen.',
+                    'Giữa tất cả các phân tử và nguyên tử khí hiếm.',
+                    'Chỉ trong các tinh thể hợp chất ion.'
+                ],
+                answer: 2,
+                explain: 'Tương tác van der Waals là tương tác lưỡng cực – lưỡng cực (cố định, tạm thời, cảm ứng) có mặt giữa mọi loại phân tử (kể cả phân tử không phân cực như O₂, CH₄) và nguyên tử khí hiếm.'
+            },
+            {
+                level: 'Nhận biết',
+                q: 'So sánh độ bền liên kết theo thứ tự tăng dần nào sau đây là đúng?',
+                options: [
+                    'Liên kết cộng hóa trị < Liên kết hydrogen < Tương tác van der Waals.',
+                    'Tương tác van der Waals < Liên kết hydrogen < Liên kết cộng hóa trị.',
+                    'Liên kết hydrogen < Tương tác van der Waals < Liên kết cộng hóa trị.',
+                    'Tương tác van der Waals < Liên kết cộng hóa trị < Liên kết hydrogen.'
+                ],
+                answer: 1,
+                explain: 'Độ bền liên kết: Tương tác van der Waals (~1–4 kJ/mol) < Liên kết hydrogen (~10–40 kJ/mol) < Liên kết cộng hóa trị (~150–1000 kJ/mol).'
+            },
+            {
+                level: 'Thông hiểu',
+                q: 'Chất nào sau đây <strong>không</strong> có khả năng tạo liên kết hydrogen giữa các phân tử cùng loại?',
+                options: ['H<sub>2</sub>O', 'NH<sub>3</sub>', 'HF', 'H<sub>2</sub>S'],
+                answer: 3,
+                explain: 'Nguyên tử Sulfur (S) có độ âm điện nhỏ (2,58) và bán kính lớn hơn O nên H₂S không hình thành được liên kết hydrogen giữa các phân tử.'
+            },
+            {
+                level: 'Thông hiểu',
+                q: 'Nhiệt độ sôi của H<sub>2</sub>O (100 °C) cao hơn rất nhiều so với H<sub>2</sub>S (−60 °C) là do nguyên nhân chính nào?',
+                options: [
+                    'Phân tử khối của H<sub>2</sub>O lớn hơn H<sub>2</sub>S.',
+                    'Giữa các phân tử H<sub>2</sub>O có liên kết hydrogen, còn H<sub>2</sub>S thì không.',
+                    'Liên kết cộng hóa trị O−H bền hơn liên kết S−H.',
+                    'Tương tác van der Waals của H<sub>2</sub>O mạnh hơn H<sub>2</sub>S.'
+                ],
+                answer: 1,
+                explain: 'Dù M(H₂O) = 18 nhỏ hơn M(H₂S) = 34, nhưng giữa các phân tử H₂O có liên kết hydrogen khá bền làm tăng mạnh nhiệt độ sôi.'
+            },
+            {
+                level: 'Thông hiểu',
+                q: 'Trong dãy các đơn chất halogen: F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>, nhiệt độ nóng chảy và nhiệt độ sôi tăng dần từ F<sub>2</sub> đến I<sub>2</sub> là do:',
+                options: [
+                    'Liên kết hydrogen tăng dần từ F<sub>2</sub> đến I<sub>2</sub>.',
+                    'Độ âm điện của các nguyên tố tăng dần từ F đến I.',
+                    'Số lượng electron và khối lượng phân tử tăng làm tương tác van der Waals tăng.',
+                    'Liên kết cộng hóa trị trong phân tử bền dần từ F<sub>2</sub> đến I<sub>2</sub>.'
+                ],
+                answer: 2,
+                explain: 'Các phân tử halogen đều không phân cực, từ F₂ đến I₂ kích thước và số electron tăng lên làm tăng khả năng xuất hiện lưỡng cực tạm thời → tương tác van der Waals tăng.'
+            },
+            {
+                level: 'Thông hiểu',
+                q: 'Ethanol (C<sub>2</sub>H<sub>5</sub>OH) tan vô hạn trong nước vì:',
+                options: [
+                    'Ethanol có khối lượng phân tử gần bằng nước.',
+                    'Ethanol phản ứng hóa học hoàn toàn với nước.',
+                    'Ethanol tạo được liên kết hydrogen với các phân tử nước.',
+                    'Ethanol là chất khí ở điều kiện thường.'
+                ],
+                answer: 2,
+                explain: 'Nhóm −OH trong phân tử C₂H₅OH phân cực, dễ dàng tạo liên kết hydrogen với phân tử H₂O giúp ethanol hòa tan vô hạn trong nước.'
+            },
+            {
+                level: 'Thông hiểu',
+                q: 'Khí hiếm nào sau đây có nhiệt độ sôi cao nhất?',
+                options: ['Helium (He, Z = 2)', 'Neon (Ne, Z = 10)', 'Argon (Ar, Z = 18)', 'Krypton (Kr, Z = 36)'],
+                answer: 3,
+                explain: 'Trong nhóm khí hiếm, Krypton (Z = 36) có nhiều electron và kích thước lớn nhất nên tương tác van der Waals mạnh nhất → nhiệt độ sôi cao nhất.'
+            },
+            {
+                level: 'Vận dụng',
+                q: 'Ở trạng thái rắn (nước đá), mỗi phân tử H<sub>2</sub>O liên kết với tối đa bao nhiêu phân tử H<sub>2</sub>O xung quanh bằng liên kết hydrogen?',
+                options: ['2 phân tử', '3 phân tử', '4 phân tử', '6 phân tử'],
+                answer: 2,
+                explain: 'Mỗi phân tử H₂O có 2 nguyên tử H (δ⁺) và 2 cặp electron riêng trên nguyên tử O (δ⁻), do đó tạo được tối đa 4 liên kết hydrogen theo cấu trúc tứ diện rỗng.'
+            },
+            {
+                level: 'Vận dụng',
+                q: 'Cho các chất: CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, C<sub>3</sub>H<sub>8</sub>, C<sub>4</sub>H<sub>10</sub>. Chất nào có nhiệt độ sôi cao nhất ở áp suất thường?',
+                options: ['CH<sub>4</sub>', 'C<sub>2</sub>H<sub>6</sub>', 'C<sub>3</sub>H<sub>8</sub>', 'C<sub>4</sub>H<sub>10</sub>'],
+                answer: 3,
+                explain: 'Cả 4 chất đều là alkane không phân cực, không có liên kết hydrogen. C₄H₁₀ có khối lượng phân tử và số electron lớn nhất nên tương tác van der Waals lớn nhất → nhiệt độ sôi cao nhất (−0,5 °C).'
+            },
+            {
+                level: 'Vận dụng',
+                q: 'Phát biểu nào sau đây <strong>không đúng</strong> khi nói về vai trò của liên kết hydrogen và tương tác van der Waals?',
+                options: [
+                    'Liên kết hydrogen giúp ổn định cấu trúc xoắn kép của phân tử DNA.',
+                    'Tương tác van der Waals giúp tắc kè có thể bám chặt trên bề mặt kính thẳng đứng.',
+                    'Nếu không có liên kết hydrogen, nước sẽ sôi ở nhiệt độ thấp hơn 0 °C.',
+                    'Tương tác van der Waals mạnh hơn liên kết hydrogen nên quyết định độ tan của đường trong nước.'
+                ],
+                answer: 3,
+                explain: 'Phát biểu D sai vì tương tác van der Waals yếu hơn liên kết hydrogen rất nhiều; đường tan tốt trong nước là nhờ các nhóm −OH của đường tạo liên kết hydrogen với nước.'
+            }
+        ];
+
+        let userQuizAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const levelColor = item.level === 'Nhận biết' ? 'bg-sky-100 text-sky-700' 
+                                 : item.level === 'Thông hiểu' ? 'bg-amber-100 text-amber-700' 
+                                 : 'bg-purple-100 text-purple-700';
+
+                const optionsHtml = item.options.map((opt, oIdx) => {
+                    const letter = ['A', 'B', 'C', 'D'][oIdx];
+                    return `
+                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" id="q${qIdx}-opt${oIdx}" class="quiz-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition-all flex items-center gap-3 text-sm">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 font-bold text-slate-700 flex items-center justify-center shrink-0 text-xs" id="q${qIdx}-badge${oIdx}">${letter}</span>
+                            <span class="text-slate-800">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="pt-6 first:pt-0" id="quiz-block-${qIdx}">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-600 text-white">Câu ${qIdx + 1}</span>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${levelColor}">${item.level}</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base mb-3.5 leading-relaxed">${item.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+                        <div id="q${qIdx}-explain" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            if (userQuizAnswers[qIdx] !== null) return; // Already answered
+            userQuizAnswers[qIdx] = optIdx;
+
+            const question = quizQuestions[qIdx];
+            const isCorrect = optIdx === question.answer;
+
+            // Style all options in this question
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`q${qIdx}-opt${i}`);
+                const badge = document.getElementById(`q${qIdx}-badge${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+
+                if (i === question.answer) {
+                    btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3 text-sm font-semibold';
+                    badge.className = 'w-7 h-7 rounded-lg bg-emerald-600 font-bold text-white flex items-center justify-center shrink-0 text-xs';
+                } else if (i === optIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3 text-sm';
+                    badge.className = 'w-7 h-7 rounded-lg bg-rose-600 font-bold text-white flex items-center justify-center shrink-0 text-xs';
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            }
+
+            // Show explanation
+            const expEl = document.getElementById(`q${qIdx}-explain`);
+            expEl.classList.remove('hidden');
+            if (isCorrect) {
+                expEl.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                expEl.innerHTML = `✅ <strong>Chính xác!</strong> ${question.explain}`;
+            } else {
+                expEl.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                expEl.innerHTML = `❌ <strong>Chưa đúng!</strong> ${question.explain}`;
+            }
+
+            // Update Score
+            const score = userQuizAnswers.reduce((acc, ans, idx) => acc + (ans === quizQuestions[idx].answer ? 1 : 0), 0);
+            document.getElementById('quiz-score').textContent = score;
+
+            // Check if all answered
+            if (!userQuizAnswers.includes(null)) {
+                const summary = document.getElementById('quiz-summary');
+                summary.classList.remove('hidden');
+                const title = document.getElementById('summary-title');
+                const desc = document.getElementById('summary-desc');
+                
+                if (score >= 10) {
+                    title.textContent = `🏆 Xuất sắc! Bạn đạt ${score}/12 điểm!`;
+                    desc.textContent = 'Bạn đã nắm rất vững bản chất, điều kiện hình thành và ảnh hưởng của liên kết hydrogen cũng như tương tác van der Waals.';
+                } else if (score >= 7) {
+                    title.textContent = `👏 Khá tốt! Bạn đạt ${score}/12 điểm!`;
+                    desc.textContent = 'Bạn đã hiểu phần lớn kiến thức trọng tâm. Hãy xem lại lời giải thích ở những câu làm sai để đạt điểm tối đa nhé.';
+                } else {
+                    title.textContent = `📚 Bạn đạt ${score}/12 điểm — Cùng ôn tập thêm nhé!`;
+                    desc.textContent = 'Hãy quay lại Tab 1 và Tab 2 để tương tác lại với mô phỏng liên kết hydrogen và van der Waals, sau đó thử sức lại!';
+                }
+            }
+        }
+
+        function resetQuiz() {
+            userQuizAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-summary').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALIZE ALL INTERACTIVE MODULES ON LOAD
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            selectHBondPair('H2O_H2O');
+            renderBoilingChart('VIA');
+            updateVdwSimulation(0);
+            initClassifyGame();
+            resetSortChallenge();
+            renderQuiz();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
